@@ -34,4 +34,3 @@ def active_node(reader):
     return {"node":node,"controller":controller,"camera":camera,"vtable_rva":vtable,
         "timer_enabled":n[0x30],"started":n[0x20:0x24].hex(),
         "deadline":struct.unpack_from("<I",n,0x24)[0],"camera_raw":cam.hex()}
-
