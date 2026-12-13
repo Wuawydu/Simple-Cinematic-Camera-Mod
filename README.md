@@ -83,6 +83,19 @@ The panel uses keyboard navigation, not mouse clicks. The runner's F5-F10
 shortcuts are deliberately not used. There is no mod HUD when the panel closes.
 The **Hold camera** ON/OFF switch is pinned at the top, above the scrolling plans.
 
+## Optional gamepad shortcuts
+
+[extras/gamepad/vi_cinematic_pad.luau](./extras/gamepad/vi_cinematic_pad.luau) is a
+small, separate Vise script (not in the release archive) that lets a gamepad
+drive the mod: hold the modifier (default **LB**) and tap **D-pad Right** (next
+plan), **D-pad Left** (previous plan) or **D-pad Down** (toggle manual hold).
+Copy it into the same Vise `scripts` folder as the generated
+`vi_cinematic.luau`; delete it to remove it. Buttons are configurable at the top
+of the file. Vise scripts cannot consume input, so the buttons still reach the
+game; pick ones that do nothing in vehicle-cinematic mode. The game may use R3
+itself to switch cinematic cameras, which is why R3 is not the default modifier.
+Wait about a second between taps: a new request replaces one still being prepared.
+
 ## Stop and uninstall
 
 Run [Stop-Manual.cmd](./Stop-Manual.cmd) for a clean shutdown. Closing the game

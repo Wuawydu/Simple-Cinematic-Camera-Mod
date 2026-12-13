@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add optional gamepad shortcuts script under `extras/gamepad/`.
 - Fix `NameError: name 'capture' is not defined` in `game_state.py` (missing `import capture`), which stopped the manual hold from being applied; add a regression test.
 - Pin the Hold camera ON/OFF switch above the scrolling camera list.
 
