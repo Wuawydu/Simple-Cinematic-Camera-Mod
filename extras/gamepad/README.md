@@ -3,8 +3,8 @@
 Community contribution by [Wuawydu](https://github.com/Wuawydu), integrated with
 the main UI's active-plan tracking. This addon is **not enabled automatically**.
 
-Use the updated source/main UI containing the `vi_cinematic.step` command. The
-original v0.3.0 release archive does not provide that new command.
+Requires version **0.3.1 or newer**, whose main UI provides `vi_cinematic.step`.
+The original v0.3.0 release archive does not provide that command.
 
 ## Install
 

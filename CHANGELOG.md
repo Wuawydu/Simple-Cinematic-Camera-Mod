@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.1 - Hold Fix and Optional Gamepad Shortcuts
+
 - Integrate Wuawydu's optional gamepad shortcuts with an LB modifier, a 1.5-second cooldown and next/previous relative to the actual active plan.
 - Fix `NameError: name 'capture' is not defined` in `game_state.py` (missing `import capture`), which stopped the manual hold from being applied; add a regression test.
 - Pin the Hold camera ON/OFF switch above the scrolling camera list.

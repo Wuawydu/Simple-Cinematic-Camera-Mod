@@ -1,52 +1,65 @@
-# Simple Cinematic Camera Mod v0.3.0
+# Simple Cinematic Camera Mod v0.3.1
 
-**Experimental Windows x64 preview.**
+**Experimental Windows x64 preview - hold fix and optional gamepad controls.**
 
-## Included
+## Fixed
 
-- Direct selection of **22 individual vehicle-cinematic plans**.
-- Six ordinary cinematic frame definitions and sixteen unique named clips
-  previously selected internally by Camera 6.
-- Cabin front/rear, seat, hood, side and wide exterior views.
-- Persistent, unfiltered plan list and manual hold; no random group reroll.
-- Independent English UI with no mod HUD when its panel is closed.
-- Portable path configuration, installation scripts and clean shutdown.
+- Fix missing `import capture` in `game_state.py`, which caused
+  `Command unavailable: name 'capture' is not defined` and prevented the Python
+  hold inspector from applying manual hold. Thanks to **Wuawydu** for the fix.
+- Add functional regression tests that call the real inspector, rather than
+  mocking it away.
 
-## Controls
+## UI and optional controller support
+
+- Pin **Hold camera - ON/OFF** at the top, above the scrolling plan list.
+- Include Wuawydu's optional gamepad addon in `extras/gamepad`:
+  - **LB + D-pad Right**: next exact plan and hold it.
+  - **LB + D-pad Left**: previous exact plan and hold it.
+  - **LB + D-pad Down**: toggle manual hold.
+- Next/previous follow the actual active plan, including keyboard selections.
+- Buttons and a 1.5-second minimum cooldown are configurable. R3 and D-pad Up
+  are deliberately avoided. Input still reaches the game; wait for a camera
+  change to finish before tapping again.
+
+The addon is **opt-in**: copy `extras/gamepad/vi_cinematic_pad.luau` into the
+runner's Vise `scripts` folder, beside the generated `vi_cinematic.luau`.
+It is not enabled automatically. Version 0.3.1's updated main UI is required.
+
+## Keyboard controls
 
 | Shortcut | Action |
 | --- | --- |
 | Ctrl+Alt+Home | Open/close the camera panel |
 | Up/Down, Enter | Choose and activate an exact plan |
-| Backspace | Close the panel, keeping camera hold active |
+| Backspace | Close the panel, preserving manual hold |
 | Ctrl+Alt+Page Up | Toggle manual hold |
 | Ctrl+Alt+Page Down | Next exact plan |
 
-Insert remains reserved for Vise.
+Insert remains reserved for Vise. Closing the panel hides all mod UI without
+releasing the camera. The unfiltered 22-plan catalog is unchanged.
 
-## Requirements and installation
+## Upgrade from v0.3.0
 
-Windows x64, **64-bit Python 3.11+**, **Vise 0.5.0**, and the supported title
-build **1.0.2.1** are required. The current backend is a Python/Frida helper,
-not a standalone ASI. Only the Vodka 0.7.0 DLSS5 Ultra Lab combination was
-tested live. Other runner combinations are not claimed as supported.
+1. Stop the old backend with its `Stop-Manual.cmd`.
+2. Extract the new mod folder inside the Vise-enabled runner folder.
+3. Run the new `Install-Dependencies.cmd`; copy your local `config.json` from
+   the old mod folder if you had custom paths, or run `Configure.cmd`.
+4. Run the new `Launch-Manual.cmd`, then launch the game normally.
+5. Install the optional gamepad script separately if desired.
 
-1. Extract the mod folder inside the Vise-enabled runner folder.
-2. Run `Install-Dependencies.cmd` once.
-3. If paths are not detected, run `Configure.cmd`.
-4. Run `Launch-Manual.cmd`, then launch the game normally.
-5. In a vehicle, enter the game's cinematic mode and open the mod panel.
+No game files, captures, personal configuration, logs or dependency runtimes
+are bundled. Verify the archive using `SHA256SUMS.txt`.
 
-Use `Stop-Manual.cmd` for clean shutdown. Closing the menu does not stop hold.
+## Requirements and validation
 
-## Validation and scope
+Windows x64, **64-bit Python 3.11+**, **Vise 0.5.0**, Frida **17.31.1**, and the
+supported title build **1.0.2.1** are required. The live-tested runner remains
+Vodka **0.7.0 DLSS5 Ultra Lab**. This is a Python/Frida helper, not a standalone ASI.
 
-All **22/22 entries** completed native activation in the tested session.
-Observed clip hashes confirmed exact front-left -> front-right -> front-left
-selection. This is not a claim that every shot frames every vehicle model
-equally well. Missing engine objects are reported and retried; no row is hidden
-by a contextual availability probe.
+**26 Python tests and three official Luau interpreter harnesses pass.** The
+controller checks are simulated behavioral checks; this release does not claim
+new hardware testing of every controller mapping. The existing 22-plan live
+activation evidence still applies to the unchanged native selector.
 
-The archive contains only this mod's code, catalog and documentation. Dependencies
-are installed separately. No game files, captures, personal paths, logs or
-development runtime are bundled. Verify the ZIP with `SHA256SUMS.txt`.
+The four original contribution commits are preserved and Wuawydu is credited.
