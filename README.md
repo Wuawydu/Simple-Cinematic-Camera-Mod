@@ -1,5 +1,21 @@
 # Simple Cinematic Camera Mod
 
+> **About this fork.** This is a community fork of
+> [embrayage/Simple-Cinematic-Camera-Mod](https://github.com/embrayage/Simple-Cinematic-Camera-Mod).
+> **All credit for the mod belongs to its author, embrayage**, who kindly agreed
+> to this fork. Thank you for making the mod and for sharing it!
+>
+> What this fork changes, and nothing else:
+> 1. **Bug fix:** `game_state.py` was missing `import capture`, which made the
+>    backend print `name 'capture' is not defined` and skip the manual-hold step.
+> 2. **Optional extra:** [extras/gamepad](./extras/gamepad/vi_cinematic_pad.luau),
+>    a separate gamepad-shortcut script. The mod's own files are not modified by it.
+>
+> Both changes are small and are offered back to the original project. If the
+> author prefers a different approach, the fork will follow it. The upstream
+> project currently ships no license file, so this fork adds none and grants no
+> extra rights; please follow the author's wishes for any reuse.
+
 **v0.3.0 - Experimental Preview**
 
 Manual control of GTA VI vehicle-cinematic shots using Vise and a local
