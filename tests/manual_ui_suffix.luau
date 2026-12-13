@@ -6,6 +6,8 @@ keys.CTRL,keys.ALT,keys.HOME=true,true,true;callbacks.tick(0.1);callbacks.hud()
 assert(hasText("CAMERAS") and hasText("Camera 01") and hasText("Camera 02"),"real catalog camera rows not drawn")
 assert(not hasText("UNAVAILABLE") and hasText("SELECT"),"availability probes must not block or label exact plans")
 assert(renderedRects[1][1]==38,"panel must be viewport-anchored")
+assert(textY("Hold camera")<textY("CAMERAS") and textY("Hold camera")<textY("Camera 01"),"hold switch must be above the shot list")
+assert(hasText("OFF  Ctrl+Alt+PgUp"),"hold switch must display its OFF state")
 keys.ENTER=true;callbacks.tick(0.1)
 assert(storage.control.hold==true and storage.control.select==1 and storage.control.camera==0,"first camera selection not sent")
 mem[node+0x30]=0
@@ -24,10 +26,29 @@ assert(hasText("Camera 01") and hasText("Camera 03"),"camera rows disappeared du
 put32(bridge,6);put32(bridge+16,3);put32(bridge+40,3)
 callbacks.tick(0.1)
 keys.DOWN=true;callbacks.tick(0.1)
+keys.UP=true;callbacks.tick(0.1)
+keys.UP=true;callbacks.tick(0.1)
+keys.UP=true;callbacks.tick(0.1)
+keys.UP=true;callbacks.tick(0.1)
 keys.ENTER=true;callbacks.tick(0.1)
-assert(storage.control.hold==false,"hold control must remain reachable below every plan")
+assert(storage.control.hold==false,"hold control must be reachable above every plan")
 keys.PAGEUP=true;callbacks.tick(0.1)
 assert(storage.control.hold==true,"hold hotkey failed")
+-- Scroll the long camera list to the bottom: Hold stays fixed in the header.
+local fixedHoldY=textY("Hold camera")
+for i=0,21 do
+ local row=bridge+240+i*80
+ for j=0,79 do mem[row+j]=0 end
+ put32(row,i);put32(row+4,1)
+ local label=string.format("Camera %02d",i+1)
+ for j=1,#label do mem[row+8+j-1]=string.byte(label,j) end
+end
+put32(bridge,8);put32(bridge+16,22);put32(bridge+40,4)
+callbacks.tick(0.1)
+keys.UP=true;callbacks.tick(0.1);clearDraws();callbacks.hud()
+assert(textY("Hold camera")==fixedHoldY,"hold switch scrolled out of its fixed position")
+assert(not hasText("Camera 01"),"long list must actually scroll while Hold stays visible")
+assert(hasText("ON  Ctrl+Alt+PgUp"),"hold switch must display its ON state")
 keys.BACKSPACE=true;callbacks.tick(0.1);clearDraws();callbacks.hud()
 assert(not hasText("CAMERAS"),"Backspace must close the panel")
 assert(#renderedRects==0 and #renderedTexts==0,"closed menu must be completely hidden while holding")

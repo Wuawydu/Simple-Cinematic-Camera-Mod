@@ -33,12 +33,16 @@ vise={
 }
 
 
-local renderedTexts,renderedRects={},{}
+local renderedTexts,renderedRects,renderedPositions={},{},{}
 local function hasText(value)
  for _,text in renderedTexts do if text==value then return true end end
  return false
 end
-local function clearDraws() renderedTexts={};renderedRects={} end
+local function clearDraws() renderedTexts={};renderedRects={};renderedPositions={} end
+local function textY(value)
+ for _,item in renderedPositions do if item.text==value then return item.y end end
+ return nil
+end
 local function require(_) error("must not create a native/world-space list") end
 vise.native={available=function() return true end}
 vise.ui.on_menu=function() error("must not register a shared Vise/Insert menu") end
@@ -46,7 +50,7 @@ vise.ui.window=function() error("independent panel must not rely on trainer ImGu
 vise.ui.viewport_size=function() return 1280,720 end
 vise.ui.draw_line=function() end
 vise.ui.draw_rect=function(x,y,w,h,...) table.insert(renderedRects,{x,y,w,h}) end
-vise.ui.draw_text=function(x,y,text,...) table.insert(renderedTexts,text) end
+vise.ui.draw_text=function(x,y,text,...) table.insert(renderedTexts,text);table.insert(renderedPositions,{text=text,y=y}) end
 
 local UI_STATE="0x700000000"
 local BRIDGE_TOKEN=1234

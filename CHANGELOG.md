@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Pin the Hold camera ON/OFF switch above the scrolling camera list.
+
 ## 0.3.0 - Experimental Preview
 
 - Named the project **Simple Cinematic Camera Mod**.

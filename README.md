@@ -81,6 +81,7 @@ of your 64-bit Python executable before running the launchers.
 
 The panel uses keyboard navigation, not mouse clicks. The runner's F5-F10
 shortcuts are deliberately not used. There is no mod HUD when the panel closes.
+The **Hold camera** ON/OFF switch is pinned at the top, above the scrolling plans.
 
 ## Stop and uninstall
 

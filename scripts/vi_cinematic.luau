@@ -102,13 +102,12 @@ local function sample()
 end
 
 local function rows()
-    local result={}
+    local result={{kind="hold",label="Hold camera",badge=(if requested then "ON" else "OFF").."  Ctrl+Alt+PgUp",enabled=online and cinematic}}
     for _,camera in catalog.rows do
         local badge=if camera.active then "ACTIVE" else "SELECT"
         table.insert(result,{kind="camera",index=camera.index,label=camera.label,badge=badge,
             enabled=catalog.available})
     end
-    table.insert(result,{kind="hold",label=if requested then "Release manual hold" else "Hold current shot",badge="Ctrl+Alt+PgUp",enabled=online and cinematic})
     table.insert(result,{kind="next",label="Next shot",badge="Ctrl+Alt+PgDn",enabled=cinematic and requested})
     table.insert(result,{kind="auto",label="Return to automatic",badge="",enabled=requested})
     table.insert(result,{kind="close",label="Close menu",badge="Backspace",enabled=true})
@@ -125,7 +124,8 @@ local function setPanel(value)
     panelVisible=value
     if value then
         scanNumber+=1;send()
-        selectedRow=1;scroll=1
+        selectedRow=if #catalog.rows>0 then 2 else 1
+        scroll=2
         local items=rows()
         if not items[selectedRow].enabled then move(1) end
     end
@@ -201,41 +201,46 @@ local function drawPanel()
     local x,y=32,math.max(24,math.floor(height*0.06))
     local w=math.min(620,width-64)
     local maxHeight=math.min(680,height-y-24)
-    local visible=math.min(#items,math.max(1,math.floor((maxHeight-180)/36)))
+    local visible=math.min(#items-1,math.max(1,math.floor((maxHeight-218)/36)))
     if w<340 or maxHeight<250 then return end
-    if selectedRow<scroll then scroll=selectedRow end
-    if selectedRow>=scroll+visible then scroll=selectedRow-visible+1 end
-    scroll=math.clamp(scroll,1,math.max(1,#items-visible+1))
-    local h=120+visible*36+64
+    if selectedRow>1 then
+        if selectedRow<scroll then scroll=selectedRow end
+        if selectedRow>=scroll+visible then scroll=selectedRow-visible+1 end
+    end
+    scroll=math.clamp(scroll,2,math.max(2,#items-visible+1))
+    local h=154+visible*36+64
     vise.ui.draw_rect(x+6,y+7,w,h,0,0,0,0.30,10)
     vise.ui.draw_rect(x,y,w,h,0.035,0.055,0.085,0.97,10)
     vise.ui.draw_rect(x,y,5,h,0.18,0.78,0.92,1,3)
     vise.ui.draw_text(x+22,y+18,"Simple Cinematic Camera Mod",0.93,0.97,1,1)
     vise.ui.draw_text(x+w-135,y+18,if held then "MANUAL HOLD" else "EXPERIMENTAL",0.45,0.78,0.84,1)
     vise.ui.draw_line(x+22,y+48,x+w-22,y+48,0.17,0.29,0.36,1,1)
-    vise.ui.draw_text(x+22,y+62,"CAMERAS",0.40,0.78,0.87,1)
+    vise.ui.draw_text(x+22,y+104,"CAMERAS",0.40,0.78,0.87,1)
     local message=if not cinematic then "Enter the game's cinematic mode in a vehicle"
         elseif not catalog.available then "Camera selector unavailable"
         elseif catalog.checking then "Checking camera availability..."
         elseif #catalog.rows==0 then "No camera entries in this context" else catalog.message
-    vise.ui.draw_text(x+22,y+88,message,0.85,0.90,0.94,1)
-    for slot=0,visible-1 do
-        local index=scroll+slot
-        local row=items[index]
-        local ry=y+120+slot*36
+    vise.ui.draw_text(x+22,y+130,message,0.85,0.90,0.94,1)
+    local function drawRow(row,index,ry)
         local selected=selectedRow==index
         local color=if selected then {0.09,0.25,0.34,1} else {0.055,0.085,0.12,1}
         vise.ui.draw_rect(x+18,ry,w-36,32,table.unpack(color))
         if selected then vise.ui.draw_rect(x+18,ry,3,32,0.2,0.8,0.95,1) end
-        if row.kind=="hold" then vise.ui.draw_line(x+18,ry-2,x+w-18,ry-2,0.22,0.35,0.42,1,1) end
         local value=if row.enabled then 0.94 else 0.40
         vise.ui.draw_text(x+32,ry+8,row.label,value,value,value,1)
         vise.ui.draw_text(x+w-185,ry+8,row.badge,0.40,0.67,0.75,1)
     end
-    local fy=y+120+visible*36
+    -- The hold switch is outside the scrolling shot list.
+    drawRow(items[1],1,y+60)
+    for slot=0,visible-1 do
+        local index=scroll+slot
+        drawRow(items[index],index,y+154+slot*36)
+    end
+    local fy=y+154+visible*36
     vise.ui.draw_text(x+22,fy+12,"Up / Down: choose camera    Enter: select    Backspace: close",0.68,0.77,0.84,1)
     vise.ui.draw_text(x+22,fy+34,"Every row selects one exact plan. No availability filtering.",0.45,0.62,0.72,1)
-    if visible<#items then vise.ui.draw_text(x+w-115,y+62,string.format("%d / %d",selectedRow,#items),0.45,0.68,0.78,1) end
+    if visible<#items-1 then vise.ui.draw_text(x+w-115,y+104,
+        if selectedRow==1 then "HOLD" else string.format("%d / %d",selectedRow-1,#items-1),0.45,0.68,0.78,1) end
 end
 vise.ui.on_hud(function()
     if panelVisible then drawPanel() end
