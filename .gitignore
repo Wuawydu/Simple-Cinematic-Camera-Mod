@@ -1,0 +1,19 @@
+.runtime/
+__pycache__/
+tests/__pycache__/
+captures/
+*-helper.log
+*-helper.err.log
+*-helper.pid
+manual-stop.request
+config.json
+analysis/
+work/
+dist/
+*.pyc
+# Local investigation-only entry points; the release uses game_state.py.
+/analyze_capture.py
+/hold_experiment.py
+/inspect_selection.py
+/Launch-Capture.cmd
+/Install-Probe.ps1

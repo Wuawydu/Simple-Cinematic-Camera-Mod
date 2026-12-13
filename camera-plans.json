@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "build_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+  "provenance": "Live registry: 12 model sets contain 159 seat mappings to 16 unique authored clips. Seat attachment IDs are contextual placement metadata, not additional authored plans. Six ordinary frame definitions are also exposed.",
+  "plans": [
+    {
+      "id": 0,
+      "key": "frame:0:a5369b6b",
+      "kind": "frame",
+      "group": 0,
+      "hash": 2771819371,
+      "label": "Cinematic 01 - Shot 01"
+    },
+    {
+      "id": 1,
+      "key": "frame:1:42852387",
+      "kind": "frame",
+      "group": 1,
+      "hash": 1116021639,
+      "label": "Cinematic 02 - Shot 01"
+    },
+    {
+      "id": 2,
+      "key": "frame:2:3be27a78",
+      "kind": "frame",
+      "group": 2,
+      "hash": 1004698232,
+      "label": "Cinematic 03 - Shot 01"
+    },
+    {
+      "id": 3,
+      "key": "frame:3:d6f8cf77",
+      "kind": "frame",
+      "group": 3,
+      "hash": 3606630263,
+      "label": "Cinematic 04 - Shot 01"
+    },
+    {
+      "id": 4,
+      "key": "frame:4:fd516891",
+      "kind": "frame",
+      "group": 4,
+      "hash": 4249970833,
+      "label": "Cinematic 05 - Shot 01"
+    },
+    {
+      "id": 5,
+      "key": "frame:6:3f1da526",
+      "kind": "frame",
+      "group": 6,
+      "hash": 1058907430,
+      "label": "Cinematic 07 - Shot 01"
+    },
+    {
+      "id": 6,
+      "key": "static:8cb641d4",
+      "kind": "static",
+      "group": 5,
+      "hash": 2360754644,
+      "asset": "pack:/vcr_static_cam_extback_wide.clip",
+      "label": "Wide rear exterior",
+      "source_anchor": 0,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 7,
+      "key": "static:97c8a954",
+      "kind": "static",
+      "group": 5,
+      "hash": 2546510164,
+      "asset": "pack:/vcr_static_cam_exthood_fr_l_seat.clip",
+      "label": "Hood - Front left",
+      "source_anchor": 0,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 8,
+      "key": "static:b0c2148b",
+      "kind": "static",
+      "group": 5,
+      "hash": 2965509259,
+      "asset": "pack:/vcr_static_cam_intback_fr_wide.clip",
+      "label": "Cabin rear - Front wide",
+      "source_anchor": 0,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 9,
+      "key": "static:b440b719",
+      "kind": "static",
+      "group": 5,
+      "hash": 3024140057,
+      "asset": "pack:/vcr_static_cam_exthood_wide.clip",
+      "label": "Wide hood",
+      "source_anchor": 0,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 10,
+      "key": "static:c58c81ad",
+      "kind": "static",
+      "group": 5,
+      "hash": 3314319789,
+      "asset": "pack:/vcr_static_cam_extside_fr_l_seat.clip",
+      "label": "Exterior side - Front left",
+      "source_anchor": 0,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 11,
+      "key": "static:d41c5ba3",
+      "kind": "static",
+      "group": 5,
+      "hash": 3558628259,
+      "asset": "pack:/vcr_static_cam_intfront_fr_l_seat.clip",
+      "label": "Cabin front - Front left",
+      "source_anchor": 0,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 12,
+      "key": "static:eac9d15a",
+      "kind": "static",
+      "group": 5,
+      "hash": 3939094874,
+      "asset": "pack:/vcr_static_cam_intback_fr_l_seat.clip",
+      "label": "Cabin rear - Front left",
+      "source_anchor": 0,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 13,
+      "key": "static:59395fd7",
+      "kind": "static",
+      "group": 5,
+      "hash": 1496932311,
+      "asset": "pack:/vcr_static_cam_intback_fr_r_seat.clip",
+      "label": "Cabin rear - Front right",
+      "source_anchor": 1,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 14,
+      "key": "static:89b5635b",
+      "kind": "static",
+      "group": 5,
+      "hash": 2310366043,
+      "asset": "pack:/vcr_static_cam_extside_fr_r_seat.clip",
+      "label": "Exterior side - Front right",
+      "source_anchor": 1,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 18,
+      "key": "static:f8668ecb",
+      "kind": "static",
+      "group": 5,
+      "hash": 4167470795,
+      "asset": "pack:/vcr_static_cam_intfront_fr_r_seat.clip",
+      "label": "Cabin front - Front right",
+      "source_anchor": 1,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 19,
+      "key": "static:fa39bde9",
+      "kind": "static",
+      "group": 5,
+      "hash": 4198088169,
+      "asset": "pack:/vcr_static_cam_exthood_fr_r_seat.clip",
+      "label": "Hood - Front right",
+      "source_anchor": 1,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 21,
+      "key": "static:999e2cc7",
+      "kind": "static",
+      "group": 5,
+      "hash": 2577280199,
+      "asset": "pack:/vcr_static_cam_intback_bk_l_seat.clip",
+      "label": "Cabin rear - Rear left",
+      "source_anchor": 2,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 23,
+      "key": "static:dc379e41",
+      "kind": "static",
+      "group": 5,
+      "hash": 3694632513,
+      "asset": "pack:/vcr_static_cam_extside_bk_l_seat.clip",
+      "label": "Exterior side - Rear left",
+      "source_anchor": 2,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 24,
+      "key": "static:f091ff0b",
+      "kind": "static",
+      "group": 5,
+      "hash": 4036099851,
+      "asset": "pack:/vcr_static_cam_intfront_bk_wide.clip",
+      "label": "Cabin front - Rear wide",
+      "source_anchor": 2,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 25,
+      "key": "static:57ff068f",
+      "kind": "static",
+      "group": 5,
+      "hash": 1476331151,
+      "asset": "pack:/vcr_static_cam_extside_bk_r_seat.clip",
+      "label": "Exterior side - Rear right",
+      "source_anchor": 3,
+      "attachment": "current-player-seat"
+    },
+    {
+      "id": 26,
+      "key": "static:7967d350",
+      "kind": "static",
+      "group": 5,
+      "hash": 2036847440,
+      "asset": "pack:/vcr_static_cam_intback_bk_r_seat.clip",
+      "label": "Cabin rear - Rear right",
+      "source_anchor": 3,
+      "attachment": "current-player-seat"
+    }
+  ]
+}
