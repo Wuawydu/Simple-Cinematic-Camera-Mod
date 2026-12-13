@@ -55,6 +55,20 @@ assert(#renderedRects==0 and #renderedTexts==0,"closed menu must be completely h
 assert(storage.control.hold==true,"closing the menu must preserve camera hold")
 callbacks.unload("reload")
 assert(storage.control.hold==true,"UI reload must not request release")
+-- Controller steps follow the actual active ID, not an addon-local counter.
+for i,id in {0,18,26} do
+ local row=bridge+240+(i-1)*80
+ put32(row,id);put32(row+4,if id==18 then 3 else 1)
+end
+put32(bridge,10);put32(bridge+16,3);put32(bridge+40,5)
+callbacks.events["vi_cinematic.step"](1);callbacks.tick(0.1)
+assert(storage.control.camera==26,"next must follow the actual non-contiguous active ID")
+callbacks.events["vi_cinematic.step"](-1);callbacks.tick(0.1)
+assert(storage.control.camera==0,"previous must use actual active state after another command")
+for i=0,2 do put32(bridge+240+i*80+4,1) end
+put32(bridge,12);put32(bridge+40,6)
+callbacks.events["vi_cinematic.step"](-1);callbacks.tick(0.1)
+assert(storage.control.camera==26,"previous with no active plan must wrap to the last catalog entry")
 keys.HOME=true;callbacks.tick(0.1)
 mem[manager+0x3F6]=0;callbacks.tick(0.1)
 assert(storage.control.hold==false,"must release on cinematic exit")

@@ -25,7 +25,7 @@ vise={
  end},
  input={just_pressed=function(k) local v=keys[k];keys[k]=nil;return v end,is_down=function(k) return keys[k]==true end},
  on_tick=function(fn) callbacks.tick=fn end,on_unload=function(fn) callbacks.unload=fn end,
- events={on=function(_,fn) callbacks.restore=fn end},log=function() end,
+ events={on=function(name,fn) callbacks.events=callbacks.events or {};callbacks.events[name]=fn end},log=function() end,
  ui={on_menu=function(fn) callbacks.menu=fn end,on_hud=function(fn) callbacks.hud=fn end,
  window=function(_,fn) fn() end,text=function() end,separator=function() end,
  button=function(label) local v=clicks[label];clicks[label]=false;return v end,
