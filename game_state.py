@@ -1,6 +1,8 @@
 """Build-specific, read-only cinematic node inspection shared by the backend."""
 import struct
 
+import capture
+
 def active_node(reader):
     manager = reader.pointer(reader.base+capture.POINTERS["director"])
     m = reader.read(manager,0x400)

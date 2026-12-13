@@ -18,6 +18,7 @@ RUNTIME_FILES = (
     "config.example.json", "Configure.cmd", "Install-Dependencies.cmd",
     "Launch-Manual.cmd", "Stop-Manual.cmd", "stop_manual.py",
     "scripts/vi_cinematic.luau", "docs/DEVELOPMENT.md",
+    "extras/gamepad/vi_cinematic_pad.luau", "extras/gamepad/README.md",
 )
 
 

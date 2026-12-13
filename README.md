@@ -2,6 +2,11 @@
 
 **v0.3.0 - Experimental Preview**
 
+> The original v0.3.0 ZIP is missing `import capture` in `game_state.py`, which
+> prevents the Python hold inspector from running. This is fixed on `main`.
+> Use the updated source for this fix and the optional gamepad addon; the
+> published v0.3.0 archive has not been silently replaced.
+
 Manual control of GTA VI vehicle-cinematic shots using Vise and a local
 Python/Frida backend. Keep the game's real camera motion, choose an exact shot,
 and decide when to change it. This is **not** a freecam replacement.
@@ -83,6 +88,19 @@ The panel uses keyboard navigation, not mouse clicks. The runner's F5-F10
 shortcuts are deliberately not used. There is no mod HUD when the panel closes.
 The **Hold camera** ON/OFF switch is pinned at the top, above the scrolling plans.
 
+## Optional gamepad shortcuts (unreleased)
+
+The community addon in [extras/gamepad](./extras/gamepad/README.md) provides
+**LB + D-pad Right/Left** for next/previous and **LB + D-pad Down** for hold.
+It is optional: copy its script into the runner's Vise `scripts` folder to
+activate it. The updated source/UI is required; the original v0.3.0 archive
+predates its active-plan command support.
+
+The modifier and a minimum 1.5-second cooldown are configurable. R3 is avoided
+because it switches the game's cinematic camera; D-pad Up is unused because it
+exits cinematic mode. Controller input still reaches the game. Wait for the
+new plan to settle before tapping again. See the addon notes for details.
+
 ## Stop and uninstall
 
 Run [Stop-Manual.cmd](./Stop-Manual.cmd) for a clean shutdown. Closing the game
@@ -123,3 +141,10 @@ See [development and tests](./docs/DEVELOPMENT.md),
 [release notes](./RELEASE_NOTES.md) and [third-party notices](./THIRD_PARTY_NOTICES.md).
 The release ZIP contains no game files, personal configuration, captures, logs,
 Frida runtime, Vise binaries or Python runtime.
+
+## Community contributions
+
+Thanks to [Wuawydu](https://github.com/Wuawydu) for identifying and fixing the
+missing `capture` import in `game_state.py`, contributing the optional gamepad
+shortcuts, and testing controller conflicts. The original contribution commits
+are retained in the repository history.

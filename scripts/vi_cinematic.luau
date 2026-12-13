@@ -13,6 +13,7 @@ local choiceController="0x0"
 local online,cinematic,held=false,false,false
 local pendingToggle,pendingNext,pendingRelease,pendingMenu=false,false,false,false
 local pendingCamera=nil
+local pendingStep=0
 local panelVisible,selectedRow,scroll=false,1,1
 local elapsed,lastBeatAt,lastHeartbeat=0,0,-1
 local lastCatalogRevision=-1
@@ -154,6 +155,16 @@ vise.on_tick(function(dt)
     local back=vise.input.just_pressed("BACKSPACE")
     local chord=vise.input.is_down("CTRL") and vise.input.is_down("ALT")
     sample();sampleCatalog()
+    if pendingStep~=0 then
+        if pendingCamera==nil and online and cinematic and catalog.available and #catalog.rows>0 then
+            local active=0
+            for i,camera in catalog.rows do if camera.active then active=i;break end end
+            local target=if active==0 then (if pendingStep>0 then 1 else #catalog.rows)
+                else ((active-1+pendingStep)%#catalog.rows)+1
+            pendingCamera=catalog.rows[target].index
+        end
+        pendingStep=0
+    end
     if pendingCamera~=nil then
         for _,row in rows() do
             if row.kind=="camera" and row.index==pendingCamera then apply(row);break end
@@ -189,6 +200,9 @@ vise.events.on("vi_cinematic.release",function() pendingRelease=true end)
 vise.events.on("vi_cinematic.menu",function() pendingMenu=true end)
 vise.events.on("vi_cinematic.select",function(index)
     if type(index)=="number" and index==math.floor(index) and index>=0 and index<64 then pendingCamera=index end
+end)
+vise.events.on("vi_cinematic.step",function(direction)
+    if direction==1 or direction==-1 then pendingStep=direction end
 end)
 vise.on_unload(function(reason)
     if reason~="reload" then requested=false;send() end
