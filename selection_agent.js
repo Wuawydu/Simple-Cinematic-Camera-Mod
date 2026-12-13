@@ -13,6 +13,9 @@ const zero=ptr(0), bridge=Memory.alloc(8192);
 bridge.writeByteArray(new Uint8Array(8192));
 let pending=null,preparing=null,forced=null,holdMode=false,busy=false,serial=0,revision=0,heartbeat=0;
 let lastRoot=zero,lastActive=-1,why='';
+// Frame cameras the engine rejects for the current scene would otherwise be forced to render and can show an empty view.
+// Set to false to restore the previous behaviour of forcing them anyway.
+const REQUIRE_ELIGIBLE_FRAMES=true;
 let result={state:'idle',message:'Choose an exact plan'};
 const staticSelections=new Map(),staticStacks=new Map();
 const hooks=[];
@@ -175,6 +178,12 @@ function activate(c,request){
  if(cameraType(camera)===null){why='engine built no usable camera (camera '+(camera.isNull()?'null':'unknown type')+')';if(!camera.isNull())callNode(node,0x70);return false;}
  resetTimer(node);
  const naturalValid=!!validCamera(camera); // Updates pose; a negative eligibility result is NOT a veto.
+ if(REQUIRE_ELIGIBLE_FRAMES&&plan.kind==='frame'&&!naturalValid){
+  // Refuse before touching the live camera: keep the current shot and report it instead of forcing a bad view.
+  callNode(node,0x70);
+  result={serial:request.serial,state:'unavailable',index:plan.id,message:'This camera does not fit the current scene (engine eligibility check failed); the previous camera was kept'};
+  if(pending===request)pending=null;return false;
+ }
  if(!same){clearForce();callNode(old,0x70);}
  c.root.add(0xd4).writeS32(previousIndex);c.root.add(0xd0).writeS32(group);
  c.root.add(0xd8).writeS32(-1);c.root.add(0xe8).writePointer(zero);
