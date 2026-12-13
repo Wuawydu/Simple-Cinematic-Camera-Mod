@@ -103,13 +103,15 @@ The **Hold camera** ON/OFF switch is pinned at the top, above the scrolling plan
 
 [extras/gamepad/vi_cinematic_pad.luau](./extras/gamepad/vi_cinematic_pad.luau) is a
 small, separate Vise script (not in the release archive) that lets a gamepad
-drive the mod: hold the modifier (default **LB**) and tap **D-pad Right** (next
+drive the mod: hold the modifier (default **R3**) and tap **D-pad Right** (next
 plan), **D-pad Left** (previous plan) or **D-pad Down** (toggle manual hold).
 Copy it into the same Vise `scripts` folder as the generated
 `vi_cinematic.luau`; delete it to remove it. Buttons are configurable at the top
 of the file. Vise scripts cannot consume input, so the buttons still reach the
-game; pick ones that do nothing in vehicle-cinematic mode. The game may use R3
-itself to switch cinematic cameras, which is why R3 is not the default modifier.
+game; pick ones that do nothing in vehicle-cinematic mode. Note that the game
+itself switches cinematic cameras when R3 is pressed, so it may change the
+camera when R3 is released; set `MODIFIER_BUTTON` to another button if that
+bothers you (the shoulder buttons are avoided because they open game menus).
 Wait about a second between taps: a new request replaces one still being prepared.
 
 ## Stop and uninstall

@@ -12,6 +12,10 @@
 --  * Vise scripts can read pad buttons but cannot consume them, so every button
 --    here also reaches the game. Choose buttons that do nothing useful for you
 --    while in vehicle-cinematic mode (see the game's own controls).
+--  * The default modifier is R3. In vehicle-cinematic mode the game itself
+--    switches to its next camera when R3 is pressed, so the game may change the
+--    camera when you release R3. Shoulder buttons (LB/RB) are not used by default
+--    because they open game menus. The button is configurable below.
 --  * Every request replaces the previous one that is still being prepared, so
 --    wait for the plan to become active (about a second) before the next tap.
 --    COOLDOWN_SECONDS enforces a minimum gap.
@@ -19,7 +23,7 @@
 --    sync if the catalog changes.
 
 -- ===== CONFIGURATION =====
-local MODIFIER_BUTTON = "LB"          -- hold. Names: see vise.input pad button names.
+local MODIFIER_BUTTON = "R3"          -- hold (right stick click). Names: see vise.input pad button names.
 local NEXT_BUTTON = "DPAD_RIGHT"
 local PREV_BUTTON = "DPAD_LEFT"
 local LOCK_BUTTON = "DPAD_DOWN"
